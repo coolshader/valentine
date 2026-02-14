@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For You ❤️</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(135deg,#ff5f9e,#ffc371);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+overflow:hidden;
+}
+
+.box{
+background:white;
+padding:35px;
+border-radius:20px;
+text-align:center;
+width:340px;
+position:relative;
+}
+
+input{
+padding:10px;
+width:100%;
+border-radius:20px;
+border:1px solid #ccc;
+text-align:center;
+}
+
+button{
+margin-top:12px;
+padding:10px 25px;
+border:none;
+border-radius:20px;
+cursor:pointer;
+font-size:15px;
+}
+
+#yes{background:#ff4d6d;color:white;}
+#no{background:#ddd;position:absolute;}
+#hintBtn{background:#ffc107;}
+
+h2{color:#ff4d6d;}
+
+#letter{
+display:none;
+background:url('bg.jpg') center/cover no-repeat;
+position:relative;
+padding:30px;
+border-radius:20px;
+width:380px;
+max-height:85vh;
+overflow-y:auto;
+}
+
+.overlay{
+backdrop-filter:blur(8px);
+background:rgba(0,0,0,0.5);
+padding:30px;
+border-radius:20px;
+color:white;
+}
+
+.whatsapp{
+background:#25D366;
+color:white;
+width:100%;
+margin-top:15px;
+}
+
+.heart{
+position:fixed;
+color:red;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{bottom:-20px;opacity:0}
+50%{opacity:1}
+100%{bottom:100%;opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<div class="box" id="lock">
+<h2>Enter Password 🔐</h2>
+<input id="pass" placeholder="DD-MM-YYYY">
+<button onclick="unlock()">Unlock ❤️</button>
+<button id="hintBtn" onclick="showHint()">Need Hint? 💡</button>
+<p id="err"></p>
+<p id="hint"></p>
+</div>
+
+<div class="box" id="question" style="display:none">
+<h2>Will you be my best friend? 💖</h2>
+<button id="yes" onclick="yes()">YES</button>
+<button id="no">NO</button>
+</div>
+
+<div id="letter">
+<div class="overlay">
+
+<h3 style="text-align:center;color:#ffb3c6;">💌 A Letter For You 💌</h3>
+
+<p>
+Hey,<br><br>
+
+I know things haven’t been easy between us, and I respect whatever you’re feeling right now.
+
+I’m not writing this to change anything or bring back the past.
+I just don’t want us to become strangers.
+
+You were someone important to me, and I still value that.
+If possible, I’d like us to stay as friends — talking sometimes, understanding each other better, and being there in our own way.
+
+No expectations.<br>
+No pressure.<br>
+Just two people who shared memories, choosing kindness.
+
+Whatever happens, I truly wish happiness for you.
+Thank you… for being part of my journey.<br><br>
+
+And if you’re okay… ping me on WhatsApp 🙂
+
+<br><br>
+Your friend ❤️
+</p>
+
+<button class="whatsapp" onclick="wa()">Message Me on WhatsApp 💬</button>
+
+</div>
+</div>
+
+<script>
+
+const PASSWORD="03-04-2022";
+
+function unlock(){
+if(pass.value===PASSWORD){
+lock.style.display="none";
+question.style.display="block";
+}else err.innerHTML="Wrong password 😄";
+}
+
+function showHint(){
+hint.innerHTML="Hint: Our first meet ❤️";
+}
+
+no.onmouseover=()=>{
+no.style.left=Math.random()*70+"%";
+no.style.top=Math.random()*70+"%";
+}
+
+function yes(){
+question.style.display="none";
+letter.style.display="block";
+confetti();
+}
+
+function wa(){
+window.open("https://wa.me/917416160441?text=I%20said%20YES%20❤️");
+}
+
+function confetti(){
+for(let i=0;i<80;i++){
+let c=document.createElement("div");
+c.innerHTML="🎉";
+c.style.position="fixed";
+c.style.left=Math.random()*100+"%";
+c.style.top="-10px";
+document.body.appendChild(c);
+c.animate([{top:"0%"},{top:"100%"}],{duration:2000});
+setTimeout(()=>c.remove(),2000);
+}
+}
+
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="❤️";
+h.style.left=Math.random()*100+"%";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),6000);
+},500);
+
+</script>
+
+</body>
+</html>
